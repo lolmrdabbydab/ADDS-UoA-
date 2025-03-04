@@ -1,6 +1,16 @@
 {
     "files.associations": {
         "locale": "cpp",
-        "iostream": "cpp"
+        "iostream": "cpp",
+        "__assertion_handler": "cpp",
+        "__locale": "cpp",
+        "bitset": "cpp",
+        "ios": "cpp",
+        "istream": "cpp",
+        "new": "cpp",
+        "ostream": "cpp",
+        "streambuf": "cpp",
+        "string": "cpp",
+        "typeinfo": "cpp"
     }
 }

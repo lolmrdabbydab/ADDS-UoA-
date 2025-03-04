@@ -5,4 +5,4 @@
 
 using namespace std;
 
-Player::Player(char move, string name) : move(move), name(name) {}
+Player::Player(string name) : name(name) {}

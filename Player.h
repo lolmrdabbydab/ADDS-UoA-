@@ -9,14 +9,13 @@ using namespace std;
 class Player
 {
 protected:
-    char move;
     string name;
 
 public:
-    Player(char move, string name);
-    
-    char makeMove();
-    string getName();
+    Player(string name);
+
+    virtual char makeMove(char move) = 0;
+    virtual string getName() = 0;
 };
 
 #endif

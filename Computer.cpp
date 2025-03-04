@@ -8,7 +8,7 @@ using namespace std;
 
 Computer::Computer() : Player("Computer") {}
 
-char Computer::makeMove(char move)
+char Computer::makeMove()
 {
     return 'R';
 }

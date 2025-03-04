@@ -2,6 +2,8 @@
 #include <string>
 
 #include "Player.h"
+#include "Computer.h"
+#include "Human.h"
 #include "Referee.h"
 
 using namespace std;

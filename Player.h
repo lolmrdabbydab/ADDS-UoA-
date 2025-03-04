@@ -14,7 +14,7 @@ protected:
 public:
     Player(string name);
 
-    virtual char makeMove(char move) = 0;
+    virtual char makeMove() = 0;
     virtual string getName() = 0;
 };
 

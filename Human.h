@@ -14,7 +14,7 @@ public:
     Human(string name);
     Human();
 
-    char makeMove(char move) override;
+    char makeMove() override;
     string getName() override;
 };
 

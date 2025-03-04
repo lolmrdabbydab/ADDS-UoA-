@@ -5,6 +5,8 @@
 #include <string>
 
 #include "Player.h"
+#include "Computer.h"
+#include "Human.h"
 
 using namespace std;
 

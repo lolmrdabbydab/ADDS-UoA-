@@ -13,7 +13,7 @@ class Computer : public Player
 public:
     Computer();
 
-    char makeMove(char move) override;
+    char makeMove() override;
     string getName() override;
 };
 

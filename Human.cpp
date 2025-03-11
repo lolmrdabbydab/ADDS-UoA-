@@ -11,7 +11,7 @@ Move *Human::makeMove()
     std::string move;
 
     std::cout << "Enter move: ";
-    std::getline(std::cin, move);
+    std::cin >> move;
 
     if (move == "Paper")
     {

@@ -5,13 +5,14 @@
 #include <string>
 
 #include "Player.h";
+#include "Rock.h";
 
 class Computer : public Player
 {
 public:
     Computer();
 
-    char makeMove() override;
+    Move* makeMove() override;
     std::string getName() override;
 };
 

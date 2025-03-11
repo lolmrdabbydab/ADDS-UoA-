@@ -2,12 +2,13 @@
 #include <string>
 
 #include "Computer.h"
+#include "Move.h"
 
 Computer::Computer() : Player("Computer") {}
 
-char Computer::makeMove()
+Move* Computer::makeMove()
 {
-    return 'R';
+    return new Rock();
 }
 
 std::string Computer::getName()

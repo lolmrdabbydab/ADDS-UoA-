@@ -7,19 +7,31 @@ Referee::Referee() {}
 
 Player *Referee::refGame(Player *player1, Player *player2)
 {
-    char move1 = player1->makeMove();
-    char move2 = player2->makeMove();
+    Move* move1 = player1->makeMove();
+    Move* move2 = player2->makeMove();
 
-    if (move1 == move2)
+    if (move1->getName() == move2->getName())
     {
+        delete move1;
+        delete move2;
         return nullptr;
     }
-    else if (#condition for player1 to win)
+    else if (count(move2->getPredatorList().begin(), move2->getPredatorList().end(), move1->getName()) == 1)
     {
+        delete move1;
+        delete move2;
         return player1;
+    }
+    else if (count(move2->getPreyList().begin(), move2->getPreyList().end(), move1->getName()) == 1)
+    {
+        delete move1;
+        delete move2;
+        return player2;
     }
     else
     {
-        return player2;
+        delete move1;
+        delete move2;
+        return nullptr;
     }
 }

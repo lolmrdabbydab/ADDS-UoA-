@@ -4,8 +4,8 @@
 #include <iostream>
 #include <string>
 
-#include "Player.h";
-#include "Rock.h";
+#include "Player.h"
+#include "Rock.h"
 
 class Computer : public Player
 {

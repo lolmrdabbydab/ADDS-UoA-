@@ -10,7 +10,7 @@ class Move
 protected:
     std::vector<std::string> predatorList;
     std::vector<std::string> preyList;
-    std::string name;
+    std::string name = "";
 
 public:
     Move(std::string name, const std::vector<std::string>& predatorList, const std::vector<std::string>& preyList);

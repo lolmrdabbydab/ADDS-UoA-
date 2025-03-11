@@ -8,7 +8,7 @@
 class Player
 {
 protected:
-    std::string name;
+    std::string name = "";
 
 public:
     Player(std::string name);

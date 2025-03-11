@@ -4,9 +4,7 @@
 #include <iostream>
 #include <string>
 
-#include "Player.h"
-
-using namespace std;
+#include "Player.h";
 
 class Computer : public Player
 {
@@ -14,7 +12,7 @@ public:
     Computer();
 
     char makeMove() override;
-    string getName() override;
+    std::string getName() override;
 };
 
 #endif

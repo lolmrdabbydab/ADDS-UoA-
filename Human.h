@@ -6,16 +6,14 @@
 
 #include "Player.h"
 
-using namespace std;
-
 class Human : public Player
 {
 public:
-    Human(string name);
+    Human(std::string name);
     Human();
 
     char makeMove() override;
-    string getName() override;
+    std::string getName() override;
 };
 
 #endif

@@ -3,6 +3,4 @@
 
 #include "Player.h"
 
-using namespace std;
-
-Player::Player(string name) : name(name) {}
+Player::Player(std::string name) : name(name) {}

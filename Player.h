@@ -3,19 +3,16 @@
 
 #include <iostream>
 #include <string>
-
-using namespace std;
-
 class Player
 {
 protected:
-    string name;
+    std::string name;
 
 public:
-    Player(string name);
+    Player(std::string name);
 
     virtual char makeMove() = 0;
-    virtual string getName() = 0;
+    virtual std::string getName() = 0;
 };
 
 #endif

@@ -1,12 +1,7 @@
 #include <iostream>
 #include <string>
 
-#include "Player.h"
-#include "Computer.h"
-#include "Human.h"
 #include "Referee.h"
-
-using namespace std;
 
 Referee::Referee() {}
 
@@ -19,7 +14,7 @@ Player *Referee::refGame(Player *player1, Player *player2)
     {
         return nullptr;
     }
-    else if ((move1 == 'R' && move2 == 'S') || (move1 == 'P' && move2 == 'R') || (move1 == 'S' && move2 == 'P'))
+    else if (#condition for player1 to win)
     {
         return player1;
     }

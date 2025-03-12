@@ -4,7 +4,7 @@
 
 #include "Robot.h"
 
-Robot::Robot() : Move("Robot", {"Monkey", "Pirate"}, {"Zombie", "Ninja"}) {}
+Robot::Robot() : Move("Robot", std::vector<std::string>({"Monkey", "Pirate"}), std::vector<std::string>({"Zombie", "Ninja"})) {}
 
 std::string Robot::getName() {
     return this->name;

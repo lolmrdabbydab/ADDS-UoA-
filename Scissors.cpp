@@ -4,7 +4,7 @@
 
 #include "Scissors.h"
 
-Scissors::Scissors() : Move("Scissors", {"Rock"}, {"Paper"}) {}
+Scissors::Scissors() : Move("Scissors", std::vector<std::string>({"Rock"}), std::vector<std::string>({"Paper"})) {}
 
 std::string Scissors::getName() {
     return this->name;

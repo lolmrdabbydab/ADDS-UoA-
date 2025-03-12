@@ -4,7 +4,7 @@
 
 #include "Monkey.h"
 
-Monkey::Monkey() : Move("Monkey", {"Pirate", "Zombie"}, {"Robot", "Ninja"}) {}
+Monkey::Monkey() : Move("Monkey", std::vector<std::string>({"Pirate", "Zombie"}), std::vector<std::string>({"Robot", "Ninja"})) {}
 
 std::string Monkey::getName() {
     return this->name;

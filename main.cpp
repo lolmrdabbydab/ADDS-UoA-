@@ -4,7 +4,7 @@
 
 #include "Referee.h"
 
-void main()
+int main()
 {
     Player* player1 = new Human("Thai");
     Player* player2 = new Human("Tommy");
@@ -12,8 +12,9 @@ void main()
     Referee ref;
 
     Player* winner = ref.refGame(player1, player2);
-    winner->getName();
+    
 
+    std::cout << winner->getName() << std::endl;
 
-    return;
+    return 0;
 }

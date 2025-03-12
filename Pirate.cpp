@@ -4,7 +4,7 @@
 
 #include "Pirate.h"
 
-Pirate::Pirate() : Move("Pirate", {"Zombie", "Ninja"}, {"Robot", "Monkey"}) {}
+Pirate::Pirate() : Move("Pirate", std::vector<std::string>({"Zombie", "Ninja"}), std::vector<std::string>({"Robot", "Monkey"})) {}
 
 std::string Pirate::getName() {
     return this->name;

@@ -4,7 +4,7 @@
 
 #include "Rock.h"
 
-Rock::Rock() : Move("Rock", {"Paper"}, {"Scissors"}) {}
+Rock::Rock() : Move("Rock", std::vector<std::string>({"Paper"}), std::vector<std::string>({"Scissors"})) {}
 
 std::string Rock::getName() {
     return this->name;

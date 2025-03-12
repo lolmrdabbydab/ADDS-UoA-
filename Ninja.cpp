@@ -4,7 +4,7 @@
 
 #include "Ninja.h"
 
-Ninja::Ninja() : Move("Ninja", {"Monkey", "Robot"}, {"Zombie", "Pirate"}) {}
+Ninja::Ninja() : Move("Ninja", std::vector<std::string>({"Monkey", "Robot"}), std::vector<std::string>({"Zombie", "Pirate"})) {}
 
 std::string Ninja::getName() {
     return this->name;

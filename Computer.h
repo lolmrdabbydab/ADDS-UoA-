@@ -13,7 +13,6 @@ public:
     Computer();
 
     Move* makeMove() override;
-    std::string getName() override;
 };
 
 #endif

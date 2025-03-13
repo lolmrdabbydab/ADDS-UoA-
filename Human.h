@@ -21,7 +21,6 @@ public:
     Human();
 
     Move* makeMove() override;
-    std::string getName() override;
 };
 
 #endif

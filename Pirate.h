@@ -12,10 +12,6 @@ class Pirate : public Move
 public:
     Pirate();
     
-    std::string getName();
-    std::vector<std::string> getPredatorList();
-    std::vector<std::string> getPreyList();
-
     ~Pirate() = default;
 };
 

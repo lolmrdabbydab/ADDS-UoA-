@@ -7,5 +7,3 @@
 Computer::Computer() : Player("Computer") {}
 
 Move* Computer::makeMove() { return new Rock(); }
-
-std::string Computer::getName() { return this->name; }

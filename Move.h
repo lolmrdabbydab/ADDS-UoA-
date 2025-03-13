@@ -15,9 +15,9 @@ protected:
 public:
     Move(std::string name, const std::vector<std::string>& predatorList, const std::vector<std::string>& preyList);
     
-    virtual std::string getName() = 0;
-    virtual std::vector<std::string> getPredatorList() = 0;
-    virtual std::vector<std::string> getPreyList() = 0;
+    std::string getName();
+    std::vector<std::string> getPredatorList();
+    std::vector<std::string> getPreyList();
 
     virtual ~Move() = default;
 };

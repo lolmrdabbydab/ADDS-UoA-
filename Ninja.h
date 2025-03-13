@@ -12,10 +12,6 @@ class Ninja : public Move
 public:
     Ninja();
     
-    std::string getName();
-    std::vector<std::string> getPredatorList();
-    std::vector<std::string> getPreyList();
-
     ~Ninja() = default;
 };
 

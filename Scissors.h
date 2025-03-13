@@ -11,10 +11,6 @@ class Scissors : public Move
 {
 public:
     Scissors();
-    
-    std::string getName();
-    std::vector<std::string> getPredatorList();
-    std::vector<std::string> getPreyList();
 
     ~Scissors() = default;
 };

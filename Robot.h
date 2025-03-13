@@ -12,10 +12,6 @@ class Robot : public Move
 public:
     Robot();
     
-    std::string getName();
-    std::vector<std::string> getPredatorList();
-    std::vector<std::string> getPreyList();
-
     ~Robot() = default;
 };
 

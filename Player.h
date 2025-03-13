@@ -14,7 +14,7 @@ public:
     Player(std::string name);
 
     virtual Move* makeMove() = 0;
-    virtual std::string getName() = 0;
+    std::string getName();
 };
 
 #endif

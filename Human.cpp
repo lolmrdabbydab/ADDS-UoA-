@@ -23,5 +23,3 @@ Move *Human::makeMove()
     else if(move == "Zombie")   return new Zombie();
     return nullptr;
 }
-
-std::string Human::getName() { return this->name; }

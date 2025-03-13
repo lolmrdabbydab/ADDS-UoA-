@@ -6,12 +6,6 @@
 
 Computer::Computer() : Player("Computer") {}
 
-Move* Computer::makeMove()
-{
-    return new Rock();
-}
+Move* Computer::makeMove() { return new Rock(); }
 
-std::string Computer::getName()
-{
-    return this->name;
-}
+std::string Computer::getName() { return this->name; }

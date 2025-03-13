@@ -6,14 +6,8 @@
 
 Rock::Rock() : Move("Rock", std::vector<std::string>({"Paper"}), std::vector<std::string>({"Scissors"})) {}
 
-std::string Rock::getName() {
-    return this->name;
-}
+std::string Rock::getName() { return this->name; }
 
-std::vector<std::string> Rock::getPredatorList() {
-    return this->predatorList;
-}
+std::vector<std::string> Rock::getPredatorList() { return this->predatorList; }
 
-std::vector<std::string> Rock::getPreyList() {
-    return this->preyList;
-}
+std::vector<std::string> Rock::getPreyList() { return this->preyList; }

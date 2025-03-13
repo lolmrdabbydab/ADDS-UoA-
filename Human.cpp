@@ -13,41 +13,15 @@ Move *Human::makeMove()
     std::cout << "Enter move: ";
     std::cin >> move;
 
-    if(move == "Paper")
-    {
-        return new Paper();
-    }
-    if(move == "Rock")
-    {
-        return new Rock();
-    }
-    if(move == "Scissors")
-    {
-        return new Scissors();
-    }
-    if(move == "Pirate")
-    {
-        return new Pirate();
-    }
-    if(move == "Monkey")
-    {
-        return new Monkey();
-    }
-    if(move == "Robot")
-    {
-        return new Robot();
-    }
-    if(move == "Ninja")
-    {
-        return new Ninja();
-    }
-    if(move == "Zombie")
-    {
-        return new Zombie();
-    }
+    if(move == "Paper")         return new Paper();
+    else if(move == "Rock")     return new Rock();
+    else if(move == "Scissors") return new Scissors();
+    else if(move == "Pirate")   return new Pirate();
+    else if(move == "Monkey")   return new Monkey();
+    else if(move == "Robot")    return new Robot();
+    else if(move == "Ninja")    return new Ninja();
+    else if(move == "Zombie")   return new Zombie();
+    return nullptr;
 }
 
-std::string Human::getName()
-{
-    return this->name;
-}
+std::string Human::getName() { return this->name; }

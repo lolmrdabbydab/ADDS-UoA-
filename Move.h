@@ -18,8 +18,6 @@ public:
     std::string getName();
     std::vector<std::string> getPredatorList();
     std::vector<std::string> getPreyList();
-
-    virtual ~Move() = default;
 };
 
 #endif

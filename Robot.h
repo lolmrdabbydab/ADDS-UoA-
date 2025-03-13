@@ -11,8 +11,6 @@ class Robot : public Move
 {
 public:
     Robot();
-    
-    ~Robot() = default;
 };
 
 #endif

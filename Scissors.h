@@ -11,8 +11,6 @@ class Scissors : public Move
 {
 public:
     Scissors();
-
-    ~Scissors() = default;
 };
 
 #endif

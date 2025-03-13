@@ -11,8 +11,6 @@ class Paper : public Move
 {
 public:
     Paper();
-
-    ~Paper() = default;
 };
 
 #endif

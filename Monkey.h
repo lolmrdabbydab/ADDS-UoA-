@@ -11,8 +11,6 @@ class Monkey : public Move
 {
 public:
     Monkey();
-
-    ~Monkey() = default;
 };
 
 #endif

@@ -11,8 +11,6 @@ class Zombie : public Move
 {
 public:
     Zombie();
-    
-    ~Zombie() = default;
 };
 
 #endif

@@ -11,8 +11,6 @@ class Ninja : public Move
 {
 public:
     Ninja();
-    
-    ~Ninja() = default;
 };
 
 #endif

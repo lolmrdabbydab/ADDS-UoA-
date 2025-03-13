@@ -10,6 +10,9 @@ Player *Referee::refGame(Player *player1, Player *player2)
     Move* move1 = player1->makeMove();
     Move* move2 = player2->makeMove();
 
+    // std::cout << "Move 1: " << move1->getName() << std::endl;
+    // std::cout << "Move 2: " << move2->getName() << std::endl;
+
     if (move1->getName() == move2->getName())
     {
         delete move1;

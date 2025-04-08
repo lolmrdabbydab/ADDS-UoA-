@@ -10,7 +10,6 @@ std::vector<int> BubbleSort::sort(std::vector<int> list) {
         swapped = false;
         for (int i = 1; i < listLen; i++) {
             if (list[i - 1] > list[i]) {
-                // Swap adjacent elements
                 int temp = list[i - 1];
                 list[i - 1] = list[i];
                 list[i] = temp;

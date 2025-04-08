@@ -7,7 +7,7 @@
 
 int main()
 {
-    BubbleSort sortAlg;
+    QuickSort sortAlg;
 
     std::vector<int> list = {0, 8, 1, 5, 2, 1};
     

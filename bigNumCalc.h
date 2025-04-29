@@ -1,17 +1,13 @@
-#ifndef BIGNUMCAL_H
-#define BUGNUMCAL_H
+#ifndef BIGNUMCALC_H
+#define BIGNUMCALC_H
 
-#include <iostream>
 #include <list>
 
 class bigNumCalc
 {
-protected:
-    std::list<int> numResult;
-
 public:
     // -= Constructor =-
-    bigNumCalc(/* args */);
+    bigNumCalc();
 
     // -= Methods =-
     std::list<int> buildBigNum(std::string numString);

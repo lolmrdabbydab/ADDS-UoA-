@@ -1,90 +1,98 @@
-#include <iostream>
-#include <string>
-
 #include "bigNumCalc.h"
+#include <iostream>
 
-std::list<int> bigNumCalc::buildBigNum(std::string numString)
-{
-    for (int i = 0; i < numString.size(); i++)
-    {
-        numResult.push_back(numString[i] - '0');
-    }
+// -= Constructor =-
+bigNumCalc::bigNumCalc() {}
+
+
+// -= Methods =-
+std::list<int> bigNumCalc::buildBigNum(std::string numString) {
+    std::list<int> result;
+    
+    for (int i = numString.length() - 1; i >= 0; --i) { result.push_back(numString[i] - '0'); }
+    while (result.size() > 1 && result.back() == 0) { result.pop_back(); }
+
+    return result;
 }
 
-std::list<int> bigNumCalc::add(std::list<int> num1, std::list<int> num2)
-{
-    int newNum1 = 0;
-    int newNum2 = 0;
-
-    for (int i = 0; i < num1.size(); i++)
-    {
-        newNum1 *= 10;
-        newNum1 += num1.front();
-        num1.pop_front();
-    }
-
-    for (int i = 0; i < num2.size(); i++)
-    {
-        newNum2 *= 10;
-        newNum2 += num2.front();
-        num2.pop_front();
-    }
-
-    std::string result = std::to_string(newNum1 + newNum2);
-
-    for (int i = 0; i < result.size(); i++)
-    {
-        numResult.push_back(result[i]);
-    }
-}
-
-std::list<int> bigNumCalc::sub(std::list<int> num1, std::list<int> num2)
-{
-    int newNum1 = 0;
-    int newNum2 = 0;
-
-    for (int i = 0; i < num1.size(); i++)
-    {
-        newNum1 *= 10;
-        newNum1 += num1.front();
-        num1.pop_front();
-    }
-
-    for (int i = 0; i < num2.size(); i++)
-    {
-        newNum2 *= 10;
-        newNum2 += num2.front();
-        num2.pop_front();
-    }
-
-    std::string result = std::to_string(newNum1 - newNum2);
-
-    for (int i = 0; i < result.size(); i++)
-    {
-        numResult.push_back(result[i]);
-    }
-}
-
-std::list<int> bigNumCalc::mul(std::list<int> num1, std::list<int> num2)
-{
-    int newNum1 = 0;
-    int newNum2 = 0;
-
-    for (int i = 0; i < num1.size(); i++)
-    {
-        newNum1 *= 10;
-        newNum1 += num1.front();
-        num1.pop_front();
+std::list<int> bigNumCalc::add(std::list<int> num1, std::list<int> num2) {
+    std::list<int> result;
+    auto it1 = num1.begin();
+    auto it2 = num2.begin();
+    int carry = 0;
+    
+    while (it1 != num1.end() || it2 != num2.end() || carry) {
+        int sum = carry;
+        if (it1 != num1.end()) {
+            sum += *it1;
+            ++it1;
+        }
+        if (it2 != num2.end()) {
+            sum += *it2;
+            ++it2;
+        }
+        result.push_back(sum % 10);
+        carry = sum / 10;
     }
     
-    for (int i = 0; i < num2.size(); i++)
-    {
-        newNum2 *= 10;
-        newNum2 += num2.front();
-        num2.pop_front();
+    while (result.size() > 1 && result.back() == 0) {
+        result.pop_back();
     }
-
-    std::string result = std::to_string(newNum1 * newNum2);
-
-    for (int i = 0; i < result.size(); i++) { numResult.push_back(result[i]); }
+    return result;
 }
+
+std::list<int> bigNumCalc::sub(std::list<int> num1, std::list<int> num2) {
+    std::list<int> result;
+    auto it1 = num1.begin();
+    auto it2 = num2.begin();
+    int borrow = 0;
+    
+    while (it1 != num1.end() || it2 != num2.end()) {
+        int diff = borrow;
+        if (it1 != num1.end()) {
+            diff += *it1;
+            ++it1;
+        }
+        if (it2 != num2.end()) {
+            diff -= *it2;
+            ++it2;
+        }
+        if (diff < 0) {
+            diff += 10;
+            borrow = -1;
+        } else {
+            borrow = 0;
+        }
+        result.push_back(diff);
+    }
+    
+    while (result.size() > 1 && result.back() == 0) {
+        result.pop_back();
+    }
+    return result;
+}
+
+std::list<int> bigNumCalc::mul(std::list<int> num1, std::list<int> num2) {
+    int multiplier = num2.front();
+    std::list<int> result;
+    int carry = 0;
+    
+    for (auto digit : num1) {
+        int product = digit * multiplier + carry;
+        result.push_back(product % 10);
+        carry = product / 10;
+    }
+    
+    while (carry > 0) {
+        result.push_back(carry % 10);
+        carry /= 10;
+    }
+    
+    while (result.size() > 1 && result.back() == 0) {
+        result.pop_back();
+    }
+    return result;
+}
+
+// -= Destructor =-
+bigNumCalc::~bigNumCalc() {}

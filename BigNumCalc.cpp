@@ -13,12 +13,14 @@ std::list<int> BigNumCalc::buildBigNum(std::string numString) {
     while (result.size() > 1 && result.back() == 0) {
         result.pop_back();
     }
-    
     result.reverse();
     return result;
 }
 
 std::list<int> BigNumCalc::add(std::list<int> num1, std::list<int> num2) {
+    num1.reverse();
+    num2.reverse();
+    
     std::list<int> result;
     auto it1 = num1.begin();
     auto it2 = num2.begin();
@@ -41,18 +43,20 @@ std::list<int> BigNumCalc::add(std::list<int> num1, std::list<int> num2) {
     while (result.size() > 1 && result.back() == 0) {
         result.pop_back();
     }
-
     result.reverse();
     return result;
 }
 
 std::list<int> BigNumCalc::sub(std::list<int> num1, std::list<int> num2) {
+    num1.reverse();
+    num2.reverse();
+    
     std::list<int> result;
     auto it1 = num1.begin();
     auto it2 = num2.begin();
     int borrow = 0;
     
-    while (it1 != num1.end() || it2 != num2.end()) {
+    while (it1 != num1.end() || it2 != num2.end() || borrow != 0) {
         int diff = borrow;
         if (it1 != num1.end()) {
             diff += *it1;
@@ -74,12 +78,12 @@ std::list<int> BigNumCalc::sub(std::list<int> num1, std::list<int> num2) {
     while (result.size() > 1 && result.back() == 0) {
         result.pop_back();
     }
-
     result.reverse();
     return result;
 }
 
 std::list<int> BigNumCalc::mul(std::list<int> num1, std::list<int> num2) {
+    num1.reverse();
     int multiplier = num2.front();
     std::list<int> result;
     int carry = 0;
@@ -98,7 +102,6 @@ std::list<int> BigNumCalc::mul(std::list<int> num1, std::list<int> num2) {
     while (result.size() > 1 && result.back() == 0) {
         result.pop_back();
     }
-
     result.reverse();
     return result;
 }

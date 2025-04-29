@@ -1,21 +1,21 @@
-#include "bigNumCalc.h"
+#include "BigNumCalc.h"
 #include <iostream>
 
 // -= Constructor =-
-bigNumCalc::bigNumCalc() {}
+BigNumCalc::BigNumCalc() {}
 
 
 // -= Methods =-
-std::list<int> bigNumCalc::buildBigNum(std::string numString) {
+std::list<int> BigNumCalc::buildBigNum(std::string numString) {
     std::list<int> result;
-    
+
     for (int i = numString.length() - 1; i >= 0; --i) { result.push_back(numString[i] - '0'); }
     while (result.size() > 1 && result.back() == 0) { result.pop_back(); }
 
     return result;
 }
 
-std::list<int> bigNumCalc::add(std::list<int> num1, std::list<int> num2) {
+std::list<int> BigNumCalc::add(std::list<int> num1, std::list<int> num2) {
     std::list<int> result;
     auto it1 = num1.begin();
     auto it2 = num2.begin();
@@ -23,25 +23,27 @@ std::list<int> bigNumCalc::add(std::list<int> num1, std::list<int> num2) {
     
     while (it1 != num1.end() || it2 != num2.end() || carry) {
         int sum = carry;
+
         if (it1 != num1.end()) {
             sum += *it1;
             ++it1;
         }
+
         if (it2 != num2.end()) {
             sum += *it2;
             ++it2;
         }
+
         result.push_back(sum % 10);
         carry = sum / 10;
     }
     
-    while (result.size() > 1 && result.back() == 0) {
-        result.pop_back();
-    }
+    while (result.size() > 1 && result.back() == 0) { result.pop_back(); }
+    
     return result;
 }
 
-std::list<int> bigNumCalc::sub(std::list<int> num1, std::list<int> num2) {
+std::list<int> BigNumCalc::sub(std::list<int> num1, std::list<int> num2) {
     std::list<int> result;
     auto it1 = num1.begin();
     auto it2 = num2.begin();
@@ -49,30 +51,30 @@ std::list<int> bigNumCalc::sub(std::list<int> num1, std::list<int> num2) {
     
     while (it1 != num1.end() || it2 != num2.end()) {
         int diff = borrow;
+
         if (it1 != num1.end()) {
             diff += *it1;
             ++it1;
         }
+
         if (it2 != num2.end()) {
             diff -= *it2;
             ++it2;
         }
+
         if (diff < 0) {
             diff += 10;
             borrow = -1;
-        } else {
-            borrow = 0;
-        }
+        } else { borrow = 0; }
+
         result.push_back(diff);
     }
     
-    while (result.size() > 1 && result.back() == 0) {
-        result.pop_back();
-    }
+    while (result.size() > 1 && result.back() == 0) { result.pop_back(); }
     return result;
 }
 
-std::list<int> bigNumCalc::mul(std::list<int> num1, std::list<int> num2) {
+std::list<int> BigNumCalc::mul(std::list<int> num1, std::list<int> num2) {
     int multiplier = num2.front();
     std::list<int> result;
     int carry = 0;
@@ -88,11 +90,10 @@ std::list<int> bigNumCalc::mul(std::list<int> num1, std::list<int> num2) {
         carry /= 10;
     }
     
-    while (result.size() > 1 && result.back() == 0) {
-        result.pop_back();
-    }
+    while (result.size() > 1 && result.back() == 0) { result.pop_back(); }
+    
     return result;
 }
 
 // -= Destructor =-
-bigNumCalc::~bigNumCalc() {}
+BigNumCalc::~BigNumCalc() {}

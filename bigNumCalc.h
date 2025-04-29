@@ -3,11 +3,11 @@
 
 #include <list>
 
-class bigNumCalc
+class BigNumCalc
 {
 public:
     // -= Constructor =-
-    bigNumCalc();
+    BigNumCalc();
 
     // -= Methods =-
     std::list<int> buildBigNum(std::string numString);
@@ -16,7 +16,7 @@ public:
     std::list<int> mul(std::list<int> num1, std::list<int> num2);
     
     // -= Destructor =-
-    ~bigNumCalc();
+    ~BigNumCalc();
 };
 
 #endif

@@ -1,5 +1,7 @@
-#include "BigNumCalc.h"
 #include <iostream>
+#include <string>
+
+#include "BigNumCalc.h"
 
 // -= Constructor =-
 BigNumCalc::BigNumCalc() {}

@@ -1,5 +1,5 @@
 #include <iostream>
-#include <string>
+#include <list>
 
 #include "BigNumCalc.h"
 
@@ -14,7 +14,7 @@ std::list<int> BigNumCalc::buildBigNum(std::string numString) {
     for (int i = numString.length() - 1; i >= 0; --i) { result.push_back(numString[i] - '0'); }
     while (result.size() > 1 && result.back() == 0) { result.pop_back(); }
 
-    return result;
+    return result.reverse();
 }
 
 std::list<int> BigNumCalc::add(std::list<int> num1, std::list<int> num2) {
@@ -42,7 +42,7 @@ std::list<int> BigNumCalc::add(std::list<int> num1, std::list<int> num2) {
     
     while (result.size() > 1 && result.back() == 0) { result.pop_back(); }
     
-    return result;
+    return result.reverse();
 }
 
 std::list<int> BigNumCalc::sub(std::list<int> num1, std::list<int> num2) {
@@ -73,7 +73,8 @@ std::list<int> BigNumCalc::sub(std::list<int> num1, std::list<int> num2) {
     }
     
     while (result.size() > 1 && result.back() == 0) { result.pop_back(); }
-    return result;
+    
+    return result.reverse();
 }
 
 std::list<int> BigNumCalc::mul(std::list<int> num1, std::list<int> num2) {
@@ -94,7 +95,7 @@ std::list<int> BigNumCalc::mul(std::list<int> num1, std::list<int> num2) {
     
     while (result.size() > 1 && result.back() == 0) { result.pop_back(); }
     
-    return result;
+    return result.reverse();
 }
 
 // -= Destructor =-
